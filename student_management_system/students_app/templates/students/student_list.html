@@ -1,0 +1,123 @@
+{% extends "students/base.html" %}
+
+{% block title %}All Students — StudentMS{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-header">
+  <div>
+    <h1 class="page-title">📋 Student Records</h1>
+    <p class="page-subtitle">Total enrolled students: <strong>{{ total_students }}</strong></p>
+  </div>
+  <a href="{% url 'student-create' %}" class="btn btn-primary">
+    ➕ Register New Student
+  </a>
+</div>
+
+<!-- Search & Filter Bar -->
+<div class="filter-bar">
+  <form method="GET" action="" class="filter-form">
+    <div class="filter-group">
+      <input
+        type="text"
+        name="q"
+        class="form-control"
+        placeholder="🔍 Search by name, email or course..."
+        value="{{ search_query }}"
+      />
+    </div>
+    <div class="filter-group">
+      <select name="course" class="form-control">
+        <option value="">All Courses</option>
+        {% for code, name in course_choices %}
+          <option value="{{ code }}" {% if selected_course == code %}selected{% endif %}>
+            {{ name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    {% if search_query or selected_course %}
+      <a href="{% url 'student-list' %}" class="btn btn-outline">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+<!-- Student Table -->
+{% if students %}
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Course</th>
+        <th>Enrolled</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td class="text-muted">{{ forloop.counter }}</td>
+        <td>
+          <a href="{% url 'student-detail' student.pk %}" class="student-name-link">
+            {{ student.name }}
+          </a>
+        </td>
+        <td class="text-muted">{{ student.email }}</td>
+        <td class="text-muted">{{ student.phone }}</td>
+        <td>
+          <span class="badge">{{ student.get_course_display }}</span>
+        </td>
+        <td class="text-muted">{{ student.enrollment_date|date:"d M Y" }}</td>
+        <td>
+          <div class="action-btns">
+            <a href="{% url 'student-detail' student.pk %}" class="btn btn-sm btn-view" title="View">👁</a>
+            <a href="{% url 'student-update' student.pk %}" class="btn btn-sm btn-edit" title="Edit">✏️</a>
+            <a href="{% url 'student-delete' student.pk %}" class="btn btn-sm btn-delete" title="Delete">🗑</a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<div class="pagination">
+  {% if page_obj.has_previous %}
+    <a href="?page=1{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_course %}&course={{ selected_course }}{% endif %}" class="page-link">« First</a>
+    <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_course %}&course={{ selected_course }}{% endif %}" class="page-link">‹ Prev</a>
+  {% endif %}
+
+  <span class="page-current">
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  </span>
+
+  {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_course %}&course={{ selected_course }}{% endif %}" class="page-link">Next ›</a>
+    <a href="?page={{ page_obj.paginator.num_pages }}{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_course %}&course={{ selected_course }}{% endif %}" class="page-link">Last »</a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<!-- Empty State -->
+<div class="empty-state">
+  <div class="empty-icon">🎓</div>
+  <h3>No Students Found</h3>
+  {% if search_query or selected_course %}
+    <p>No results match your search. <a href="{% url 'student-list' %}">Clear filters</a></p>
+  {% else %}
+    <p>No students have been registered yet.</p>
+    <a href="{% url 'student-create' %}" class="btn btn-primary">Register First Student</a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

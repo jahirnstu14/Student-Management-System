@@ -1,0 +1,58 @@
+{% extends "students/base.html" %}
+
+{% block title %}Delete {{ student.name }} — StudentMS{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="{% url 'student-list' %}">All Students</a>
+  <span class="breadcrumb-sep">›</span>
+  <a href="{% url 'student-detail' student.pk %}">{{ student.name }}</a>
+  <span class="breadcrumb-sep">›</span>
+  <span>Delete</span>
+</div>
+
+<!-- Delete Confirmation Card -->
+<div class="delete-card">
+
+  <div class="delete-icon">🗑️</div>
+
+  <h2 class="delete-title">Confirm Deletion</h2>
+  <p class="delete-message">
+    Are you sure you want to permanently delete the record of:
+  </p>
+
+  <!-- Student Summary -->
+  <div class="delete-student-info">
+    <div class="student-avatar avatar-sm">
+      {{ student.name|first|upper }}
+    </div>
+    <div>
+      <strong class="delete-student-name">{{ student.name }}</strong>
+      <p class="delete-student-meta">
+        {{ student.get_course_display }} &bull; {{ student.email }}
+      </p>
+    </div>
+  </div>
+
+  <p class="delete-warning">
+    ⚠️ <strong>This action cannot be undone.</strong> All data for this student will be permanently removed from the database.
+  </p>
+
+  <!-- Confirmation Form -->
+  <form method="POST">
+    {% csrf_token %}
+    <div class="delete-actions">
+      <a href="{% url 'student-list' %}" class="btn btn-outline btn-lg">
+        ✕ No, Cancel
+      </a>
+      <button type="submit" class="btn btn-danger btn-lg">
+        🗑️ Yes, Delete Student
+      </button>
+    </div>
+  </form>
+
+</div>
+
+{% endblock %}

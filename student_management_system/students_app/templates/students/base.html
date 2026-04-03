@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Student Management System{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="{% url 'student-list' %}" class="navbar-brand">
+        <span class="brand-icon">🎓</span>
+        <span class="brand-text">StudentMS</span>
+      </a>
+      <div class="navbar-links">
+        <a href="{% url 'student-list' %}" class="nav-link">
+          <span>📋</span> All Students
+        </a>
+        <a href="{% url 'student-create' %}" class="nav-link nav-btn">
+          <span>➕</span> Add Student
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MESSAGES FRAMEWORK ===== -->
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+      <span>{{ message }}</span>
+      <button class="alert-close" onclick="this.parentElement.remove()">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+    <div class="container">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p class="footer-text">
+        🎓 Student Management System &mdash; Built with
+        <strong>Django</strong> &amp; ❤️
+      </p>
+      <p class="footer-sub">
+        Demonstrating Forms, CRUD Operations &amp; Template Inheritance
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Auto-dismiss alerts after 4 seconds
+    setTimeout(() => {
+      document.querySelectorAll('.alert').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.5s';
+        setTimeout(() => el.remove(), 500);
+      });
+    }, 4000);
+  </script>
+
+</body>
+</html>

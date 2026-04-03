@@ -1,0 +1,71 @@
+{% extends "students/base.html" %}
+
+{% block title %}{{ student.name }} — StudentMS{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="{% url 'student-list' %}">All Students</a>
+  <span class="breadcrumb-sep">›</span>
+  <span>{{ student.name }}</span>
+</div>
+
+<!-- Student Detail Card -->
+<div class="detail-card">
+
+  <div class="detail-header">
+    <div class="student-avatar">
+      {{ student.name|first|upper }}
+    </div>
+    <div class="detail-header-info">
+      <h2 class="detail-name">{{ student.name }}</h2>
+      <span class="badge badge-lg">{{ student.get_course_display }}</span>
+      <p class="detail-enrolled">Enrolled: {{ student.enrollment_date|date:"d F Y" }}</p>
+    </div>
+    <div class="detail-header-actions">
+      <a href="{% url 'student-update' student.pk %}" class="btn btn-primary">✏️ Edit</a>
+      <a href="{% url 'student-delete' student.pk %}" class="btn btn-danger">🗑️ Delete</a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span class="detail-label">📛 Full Name</span>
+      <span class="detail-value">{{ student.name }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">📧 Email Address</span>
+      <span class="detail-value">
+        <a href="mailto:{{ student.email }}">{{ student.email }}</a>
+      </span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">📱 Phone Number</span>
+      <span class="detail-value">{{ student.phone }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">🎓 Course / Department</span>
+      <span class="detail-value">{{ student.get_course_display }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">📅 Enrollment Date</span>
+      <span class="detail-value">{{ student.enrollment_date|date:"d F Y" }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">🕐 Last Updated</span>
+      <span class="detail-value">{{ student.updated_at|date:"d F Y, H:i" }}</span>
+    </div>
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="detail-footer">
+    <a href="{% url 'student-list' %}" class="btn btn-outline">← Back to List</a>
+    <a href="{% url 'student-update' student.pk %}" class="btn btn-primary">✏️ Edit Student</a>
+  </div>
+
+</div>
+
+{% endblock %}

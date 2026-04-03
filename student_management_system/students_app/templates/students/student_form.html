@@ -1,0 +1,118 @@
+{% extends "students/base.html" %}
+
+{% block title %}{{ page_title }} — StudentMS{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="{% url 'student-list' %}">All Students</a>
+  <span class="breadcrumb-sep">›</span>
+  <span>{{ page_title }}</span>
+</div>
+
+<!-- Form Card -->
+<div class="form-card">
+  <div class="form-card-header">
+    <h2 class="form-card-title">
+      {% if is_update %}✏️{% else %}➕{% endif %}
+      {{ form_title }}
+    </h2>
+    <p class="form-card-subtitle">
+      {% if is_update %}
+        Update the student's information below.
+      {% else %}
+        Fill in the details below to register a new student.
+      {% endif %}
+    </p>
+  </div>
+
+  <form method="POST" novalidate>
+    {% csrf_token %}
+
+    <!-- Non-field errors -->
+    {% if form.non_field_errors %}
+    <div class="form-errors">
+      {% for error in form.non_field_errors %}
+        <p class="error-text">⚠️ {{ error }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="form-grid">
+
+      <!-- Name Field -->
+      <div class="form-group {% if form.name.errors %}has-error{% endif %}">
+        <label class="form-label" for="{{ form.name.id_for_label }}">
+          {{ form.name.label }} <span class="required">*</span>
+        </label>
+        {{ form.name }}
+        {% if form.name.errors %}
+          {% for error in form.name.errors %}
+            <span class="field-error">⚠️ {{ error }}</span>
+          {% endfor %}
+        {% else %}
+          <span class="field-hint">Enter the student's full name (letters only)</span>
+        {% endif %}
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group {% if form.email.errors %}has-error{% endif %}">
+        <label class="form-label" for="{{ form.email.id_for_label }}">
+          {{ form.email.label }} <span class="required">*</span>
+        </label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          {% for error in form.email.errors %}
+            <span class="field-error">⚠️ {{ error }}</span>
+          {% endfor %}
+        {% else %}
+          <span class="field-hint">Must be a valid and unique email address</span>
+        {% endif %}
+      </div>
+
+      <!-- Phone Field -->
+      <div class="form-group {% if form.phone.errors %}has-error{% endif %}">
+        <label class="form-label" for="{{ form.phone.id_for_label }}">
+          {{ form.phone.label }} <span class="required">*</span>
+        </label>
+        {{ form.phone }}
+        {% if form.phone.errors %}
+          {% for error in form.phone.errors %}
+            <span class="field-error">⚠️ {{ error }}</span>
+          {% endfor %}
+        {% else %}
+          <span class="field-hint">e.g., +8801XXXXXXXXX (10–15 digits)</span>
+        {% endif %}
+      </div>
+
+      <!-- Course Field -->
+      <div class="form-group {% if form.course.errors %}has-error{% endif %}">
+        <label class="form-label" for="{{ form.course.id_for_label }}">
+          {{ form.course.label }} <span class="required">*</span>
+        </label>
+        {{ form.course }}
+        {% if form.course.errors %}
+          {% for error in form.course.errors %}
+            <span class="field-error">⚠️ {{ error }}</span>
+          {% endfor %}
+        {% else %}
+          <span class="field-hint">Select the student's enrolled course</span>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <a href="{% url 'student-list' %}" class="btn btn-outline">✕ Cancel</a>
+      <button type="submit" class="btn btn-primary">
+        {% if is_update %}💾{% else %}✅{% endif %}
+        {{ btn_label }}
+      </button>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}
